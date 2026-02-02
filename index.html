@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraVia KPI Rechner</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <h1 data-i18n="title">TerraVia KPI Rechner</h1>
+      <p data-i18n="subtitle">B2B · Preis · Steuern · Break-even</p>
+    </div>
+    <div class="lang-switch">
+      <button id="lang-de" onclick="setLang('de')">🇩🇪 DE</button>
+      <button id="lang-pt" onclick="setLang('pt')">🇧🇷 PT</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2 data-i18n="inputs">Eingaben</h2>
+      <div class="input-group">
+        <label>
+          <div class="label-row">
+            <span data-i18n="cogs">Einkaufspreis pro Einheit (R$)</span>
+            <span class="info-icon" data-tooltip-key="cogs">i</span>
+          </div>
+          <input id="cogs" type="number" value="16">
+        </label>
+        <label>
+          <div class="label-row">
+            <span data-i18n="fixedCosts">Fixkosten pro Monat (R$)</span>
+            <span class="info-icon" data-tooltip-key="fixedCosts">i</span>
+          </div>
+          <input id="fixedCosts" type="number" value="20000">
+        </label>
+        <label>
+          <div class="label-row">
+            <span data-i18n="targetMargin">Zielmarge (%)</span>
+            <span class="info-icon" data-tooltip-key="targetMargin">i</span>
+          </div>
+          <input id="targetMargin" type="number" value="35">
+        </label>
+        <label>
+          <div class="label-row">
+            <span data-i18n="priceFrom">Preis von – netto (R$)</span>
+            <span class="info-icon" data-tooltip-key="priceFrom">i</span>
+          </div>
+          <input id="priceFrom" type="number" value="22">
+        </label>
+        <label>
+          <div class="label-row">
+            <span data-i18n="priceTo">Preis bis – netto (R$)</span>
+            <span class="info-icon" data-tooltip-key="priceTo">i</span>
+          </div>
+          <input id="priceTo" type="number" value="40">
+        </label>
+        <label>
+          <div class="label-row">
+            <span data-i18n="priceStep">Preisschritt (R$)</span>
+            <span class="info-icon" data-tooltip-key="priceStep">i</span>
+          </div>
+          <input id="priceStep" type="number" value="2">
+        </label>
+        <label>
+          <div class="label-row">
+            <span data-i18n="icms">ICMS-Satz</span>
+            <span class="info-icon" data-tooltip-key="icms">i</span>
+          </div>
+          <select id="icms">
+            <option value="0.12">Interstate (12 %)</option>
+            <option value="0.18">MG intern (18 %)</option>
+            <option value="0.07">Norte / NE / CO (7 %)</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn-calc" onclick="calculate()" data-i18n="calculate">Berechnen</button>
+      <button class="btn-save" onclick="saveProduct()">
+        <span data-i18n="save">💾 Speichern</span>
+      </button>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="results">Ergebnisse</h2>
+      <div class="chart-container">
+        <canvas id="chart"></canvas>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <div class="bottom-container">
+    <section class="card">
+      <div class="saved-header">
+        <h2 data-i18n="savedProducts">Gespeicherte Produkte</h2>
+        <button class="btn-pdf" onclick="alert('Export...')" data-i18n="pdfExport">📄 PDF Export</button>
+      </div>
+      <div id="savedList"></div>
+    </section>
+  </div>
+
+  <div id="global-tooltip" class="tooltip-box"></div>
+  <script src="script.js"></script>
+</body>
+</html>
